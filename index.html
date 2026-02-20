@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Meditation Guide | Find Your Calm</title>
+    <meta name="description" content="Get a personalized 1-minute nature meditation script for any location. Relax, breathe, and find your inner peace.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="app-container">
+        <header>
+            <h1 class="logo">Nature<span>Calm</span></h1>
+            <p class="subtitle">Your 60-second escape to tranquility.</p>
+        </header>
+
+        <main>
+            <section id="input-section" class="card">
+                <h2>Where would you like to meditate?</h2>
+                <div class="input-group">
+                    <input type="text" id="location-input" placeholder="e.g., Pine Forest, Ocean Shore, Snowy Peak..." aria-label="Enter location">
+                    <button id="generate-btn" class="primary-btn">Begin Journey</button>
+                </div>
+            </section>
+
+            <section id="meditation-section" class="card hidden">
+                <div class="script-header">
+                    <h2 id="script-location">Pine Forest</h2>
+                    <div id="timer" class="timer">60</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="script-content" class="script-content">
+                    <!-- Script will be injected here -->
+                </div>
+                <div class="controls">
+                    <button id="reset-btn" class="secondary-btn">New Location</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 NatureCalm. Breathe deep, stay present.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

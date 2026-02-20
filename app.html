@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Meditation Guide | Find Your Calm</title>
+    <meta name="description"
+        content="Get a personalized 1-minute nature meditation script for any location. Relax, breathe, and find your inner peace.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --primary-light: #52b788;
+            --accent: #d8f3dc;
+            --text: #ffffff;
+            --text-muted: #e9ecef;
+            --bg-overlay: rgba(0, 0, 0, 0.4);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --font-family: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: #1b4332;
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: url('assets/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-overlay);
+            backdrop-filter: blur(5px);
+            z-index: -1;
+        }
+
+        .app-container {
+            width: 90%;
+            max-width: 600px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary-light);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .primary-btn {
+            background: var(--primary-light);
+            color: #081c15;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .primary-btn:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(82, 183, 136, 0.4);
+        }
+
+        .secondary-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Meditation View */
+        .script-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .timer {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-light);
+            width: 100%;
+            transition: width 1s linear;
+        }
+
+        .script-content {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 300;
+            animation: pulseText 3s infinite alternate;
+        }
+
+        @keyframes pulseText {
+            from {
+                opacity: 0.8;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 1.5rem;
+            }
+
+            .logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+    <div class="app-container">
+        <header>
+            <h1 class="logo">Nature<span>Calm</span></h1>
+            <p class="subtitle">Your 60-second escape to tranquility.</p>
+        </header>
+
+        <main>
+            <section id="input-section" class="card">
+                <h2>Where would you like to meditate?</h2>
+                <div class="input-group">
+                    <input type="text" id="location-input" placeholder="e.g., Pine Forest, Ocean Shore, Snowy Peak..."
+                        aria-label="Enter location">
+                    <button id="generate-btn" class="primary-btn">Begin Journey</button>
+                </div>
+            </section>
+
+            <section id="meditation-section" class="card hidden">
+                <div class="script-header">
+                    <h2 id="script-location">Pine Forest</h2>
+                    <div id="timer" class="timer">60</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div id="script-content" class="script-content">
+                    <!-- Script will be injected here -->
+                </div>
+                <div class="controls">
+                    <button id="reset-btn" class="secondary-btn">New Location</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 NatureCalm. Breathe deep, stay present.</p>
+        </footer>
+    </div>
+
+    <script>
+        const locations = {
+            default: {
+                intro: "Find a comfortable position and gently close your eyes.",
+                breathe: "Inhale deeply, feeling the cool air fill your lungs... and exhale slowly.",
+                senses: "Imagine the gentle whispers of the wind surrounding you in this peaceful space.",
+                closing: "Carry this stillness with you as you return to your day. You are at peace."
+            },
+            forest: {
+                intro: "Step onto the soft, mossy floor of the ancient forest.",
+                breathe: "Breathe in the scent of pine and damp earth... exhale all your tension.",
+                senses: "Listen to the distant song of a bird and the rustle of leaves high above.",
+                closing: "The strength of the trees is now within you. Open your eyes when ready."
+            },
+            ocean: {
+                intro: "Stand where the soft sand meets the rhythmic tide.",
+                breathe: "Match your breath to the waves... Inhale as they rise, exhale as they recede.",
+                senses: "Feel the warm sun on your skin and the salt spray in the air.",
+                closing: "Let the ocean's vastness calm your mind. You are grounded and clear."
+            },
+            mountain: {
+                intro: "Look out from the summit at the world stretched out below.",
+                breathe: "Breathe in the crisp, thin mountain air... exhale and let go of the noise.",
+                senses: "The silence here is profound. Feel the solid rock beneath your feet.",
+                closing: "You have found your peak. Carry this height and clarity with you."
+            }
+        };
+
+        const inputSection = document.getElementById('input-section');
+        const meditationSection = document.getElementById('meditation-section');
+        const locationInput = document.getElementById('location-input');
+        const generateBtn = document.getElementById('generate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const timerDisplay = document.getElementById('timer');
+        const progressBar = document.getElementById('progress-bar');
+        const scriptContent = document.getElementById('script-content');
+        const scriptLocation = document.getElementById('script-location');
+
+        let timerInterval;
+        const MEDITATION_DURATION = 60; // seconds
+
+        function getTemplate(input) {
+            const loc = input.toLowerCase();
+            if (loc.includes('forest') || loc.includes('pine') || loc.includes('wood')) return locations.forest;
+            if (loc.includes('ocean') || loc.includes('sea') || loc.includes('beach') || loc.includes('shore')) return locations.ocean;
+            if (loc.includes('mountain') || loc.includes('peak') || loc.includes('snow')) return locations.mountain;
+            return {
+                intro: `Take a deep breath and transport yourself to ${input}.`,
+                breathe: "Inhale the unique energy of this place... and release all weight from your shoulders.",
+                senses: `Visualize the colors and textures of ${input} blooming in your mind's eye.`,
+                closing: "This sanctuary is always within you. Peace is yours."
+            };
+        }
+
+        function startMeditation() {
+            const location = locationInput.value.trim() || "Nature's Sanctuary";
+            const template = getTemplate(location);
+
+            scriptLocation.textContent = location;
+            inputSection.classList.add('hidden');
+            meditationSection.classList.remove('hidden');
+
+            let timeLeft = MEDITATION_DURATION;
+            updateProgress(timeLeft);
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateProgress(timeLeft);
+
+                // Update script content based on time
+                if (timeLeft > 50) {
+                    scriptContent.textContent = template.intro;
+                } else if (timeLeft > 30) {
+                    scriptContent.textContent = template.breathe;
+                } else if (timeLeft > 10) {
+                    scriptContent.textContent = template.senses;
+                } else if (timeLeft > 0) {
+                    scriptContent.textContent = template.closing;
+                } else {
+                    clearInterval(timerInterval);
+                    scriptContent.textContent = "Take one final deep breath. Welcome back.";
+                    timerDisplay.textContent = "Done";
+                }
+            }, 1000);
+        }
+
+        function updateProgress(time) {
+            timerDisplay.textContent = time;
+            const percentage = (time / MEDITATION_DURATION) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        function resetApp() {
+            clearInterval(timerInterval);
+            locationInput.value = '';
+            inputSection.classList.remove('hidden');
+            meditationSection.classList.add('hidden');
+            timerDisplay.textContent = MEDITATION_DURATION;
+            progressBar.style.width = '100%';
+            scriptContent.textContent = '';
+        }
+
+        generateBtn.addEventListener('click', startMeditation);
+        resetBtn.addEventListener('click', resetApp);
+
+        locationInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') startMeditation();
+        });
+    </script>
+</body>
+
+</html>
